@@ -1,0 +1,67 @@
+﻿@model IEnumerable<weblan3.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý Sản phẩm";
+}
+
+<h1>Danh sách Sản phẩm</h1>
+<p>
+    <a asp-action="Create" class="btn btn-primary" style="background-color: #008b8b; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px;">Tạo mới sản phẩm</a>
+</p>
+
+<table class="table" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+        <tr style="background-color: #f2f2f2; border-bottom: 2px solid #ddd;">
+            <th style="padding: 10px; text-align: left;">Tên sản phẩm</th>
+            <th style="padding: 10px; text-align: left;">Hình ảnh</th>
+            <th style="padding: 10px; text-align: right;">Giá gốc</th>
+            <th style="padding: 10px; text-align: right;">Giảm giá</th>
+            <!-- ĐÃ SỬA: Đổi tên tiêu đề cột -->
+            <th style="padding: 10px; text-align: center;">Danh mục</th>
+            <th style="padding: 10px; text-align: center;">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 10px;">
+                    <strong>@item.Name</strong>
+                </td>
+                <td style="padding: 10px;">
+                    <!-- Hiển thị trực tiếp hình ảnh thay vì chỉ hiện tên file -->
+                    @if (!string.IsNullOrEmpty(item.image))
+                    {
+                        <img src="~/assets/images/product/@item.image" alt="@item.Name" style="max-width: 60px; height: auto; border-radius: 4px;" />
+                    }
+                    else
+                    {
+                        <span>Không có ảnh</span>
+                    }
+                </td>
+                <td style="padding: 10px; text-align: right;">
+                    $@item.Price
+                </td>
+                <td style="padding: 10px; text-align: right; color: red;">
+                    @if (item.Discount != null && item.Discount > 0)
+                    {
+                        <span>$@item.Discount</span>
+                    }
+                    else
+                    {
+                        <span style="color: #999;">-</span>
+                    }
+                </td>
+                <!-- ĐÃ SỬA: Gọi tên danh mục thay vì ID -->
+                <td style="padding: 10px; text-align: center;">
+                    @item.Category?.Name
+                </td>
+                <td style="padding: 10px; text-align: center;">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="color: blue; text-decoration: none;">Sửa</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id" style="color: green; text-decoration: none;">Chi tiết</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" style="color: red; text-decoration: none;">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

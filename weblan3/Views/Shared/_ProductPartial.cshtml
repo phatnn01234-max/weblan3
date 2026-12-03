@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model weblan3.Models.Product
+
+<div class="product_box">
+    <h3>@Model.Name</h3>
+    <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">
+        <img src="~/assets/images/product/@Model.image" alt="@Model.Name" />
+    </a>
+    <p> @Model.Description <a href="http://validator.w3.org/check?uri=referer" rel="nofollow">XHTML</a> &amp; <a href="http://jigsaw.w3.org/css-validator/check/referer" rel="nofollow">CSS</a>.</p>
+    <p class="product_price">
+        @if (Model.Discount != null && Model.Discount > 0)
+        {
+            <del style="color: #999; font-size: 0.9em; margin-right: 10px;">@Model.Price</del>
+            <span style="color: red; font-weight: bold;">@(Model.Price - Model.Discount)</span>
+        }
+        else
+        {
+            <span>@Model.Price</span>
+        }
+    </p>
+
+    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.Id" class="addtocart"></a>
+    <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id" class="detail"></a>
+</div>

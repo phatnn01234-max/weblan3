@@ -1,0 +1,83 @@
+﻿
+ @{
+    ViewData["Title"] = "Category Page";
+}
+@model List<weblan3.Models.Product>
+
+<h1> PP</h1>
+@foreach (var p in Model)
+{
+    <div class="product_box">
+
+        <h3>@p.Name</h3>
+
+
+        <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+            <img src="~/assets/images/product/@p.image" alt="@p.Name" />
+        </a>
+        <p>@p.Description</p>
+        <p class="product_price">
+            @if (p.Discount != null && p.Discount > 0)
+            {
+                <del style="color: #999; font-size: 0.9em; margin-right: 10px;">@p.Price</del>
+                <span style="color: red; font-weight: bold;">@(p.Price - p.Discount)</span>
+            }
+            else
+            {
+                <span>@p.Price</span>
+            }
+        </p>
+
+        <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@p.Id" class="addtocart"></a>
+        <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id" class="detail"></a>
+    </div>
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*
+@{
+    ViewData["Title"] = "Category Page";
+}
+@model List<weblan3.Models.Product>
+
+<h1>Discount</h1>
+
+@foreach (var p in Model)
+{
+    <div class="product_box">
+
+        <h3>@p.Name</h3>
+
+        
+<a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id">
+            <img src="~/assets/images/product/@p.image" asp-append-version="true" alt="@p.Name" />
+        </a>
+
+<p>@p.Description</p>
+        <p class="product_price">@p.Price</p>
+
+        
+<a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@p.Id" class="addtocart"></a>
+
+        
+<a asp-controller="Product" asp-action="Detail" asp-route-id="@p.Id" class="detail"></a>
+
+    </div>
+} *@
